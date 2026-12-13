@@ -13,6 +13,7 @@
     "gum-jsx-mark",
     "gum-jsx-cli",
     "gum-jsx-edit",
+    "gum-jsx-demo",
     "gum-jsx-docs",
     "gum-jsx-maps",
     "gum-jsx-gpu"

@@ -40,3 +40,6 @@
 [submodule "gum-jsx-gpu"]
 	path = gum-jsx-gpu
 	url = git@github.com:CompendiumLabs/gum-jsx-gpu
+[submodule "gum-jsx-demo"]
+	path = gum-jsx-demo
+	url = git@github.com:CompendiumLabs/gum-jsx-demo

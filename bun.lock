@@ -66,6 +66,24 @@
         "typescript": "^7",
       },
     },
+    "gum-jsx-demo": {
+      "name": "@gum-jsx/demo",
+      "dependencies": {
+        "@fontsource/inter": "5.2.8",
+        "@gum-jsx/core": "2.1.0",
+        "@gum-jsx/react": "2.1.0",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0",
+      },
+      "devDependencies": {
+        "@tailwindcss/vite": "^4.3.3",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "tailwindcss": "^4.3.3",
+        "typescript": "^7.0.2",
+        "vite": "^8.3.0",
+      },
+    },
     "gum-jsx-docs": {
       "name": "@gum-jsx/docs",
       "version": "2.1.0",
@@ -270,11 +288,15 @@
 
     "@codemirror/view": ["@codemirror/view@6.43.11", "", { "dependencies": { "@codemirror/state": "^6.7.0", "crelt": "^1.0.6", "style-mod": "^4.1.0", "w3c-keyname": "^2.2.4" } }, "sha512-2+esucbQX6wB2JYi1eDvdCPFTA31BN8oSy6xCmk3G6CloV11yOvEjYk+gH7kLrP0MuHG94E8WDhjs5oMiu3+Wg=="],
 
+    "@fontsource/inter": ["@fontsource/inter@5.2.8", "", {}, "sha512-P6r5WnJoKiNVV+zvW2xM13gNdFhAEpQ9dQJHt3naLvfg+LkF2ldgSLiF4T41lf1SQCM9QmkqPTn4TH568IRagg=="],
+
     "@fontsource/noto-color-emoji": ["@fontsource/noto-color-emoji@5.3.1", "", {}, "sha512-g7gLb7aznnC50pkW78d7UnXiQcmVMQUpEXXOT4rNK6N3l90Rh7KV6Lp4MzfaHijVajA3kjy0aX9N1pvvj+Cprg=="],
 
     "@gum-jsx/cli": ["@gum-jsx/cli@workspace:gum-jsx-cli"],
 
     "@gum-jsx/core": ["@gum-jsx/core@workspace:gum-jsx-core"],
+
+    "@gum-jsx/demo": ["@gum-jsx/demo@workspace:gum-jsx-demo"],
 
     "@gum-jsx/docs": ["@gum-jsx/docs@workspace:gum-jsx-docs"],
 
