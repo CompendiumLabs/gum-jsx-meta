@@ -19,15 +19,15 @@ return (
         <Graph xlim={[-3.2, 3.2]} ylim={[-3.2, 0.4]} aspect={16 / 9}>
           <Line from={[0, 0]} to={bob} stroke-width={px(2)} />
           <Circle pos={[0, 0]} width={px(8)} fill={slate} />
-          <Circle pos={bob} width={px(24)} fill={blue} stroke={none} handle="bob" />
+          <Circle
+            pos={bob} width={px(24)} fill={blue} stroke={none}
+            handle={([x, y]) => ({
+              length: hypot(x, y),
+              angle: x || y ? atan2(x, -y) * r2d : angle,
+            })}
+          />
         </Graph>
       )
-    }}
-    handles={{
-      bob: ([x, y], start) => ({
-        length: hypot(x, y),
-        angle: x || y ? atan2(x, -y) * r2d : start.angle,
-      }),
     }}
   />
 )
@@ -53,22 +53,29 @@ and optionally `step` for discrete values. Studio also provides number fields.
 
 ## Drag handles
 
-- **Gum** pairs `handle="bob"` with `handles.bob`. After layout,
-  `model.grips(fragment)` gives each occurrence’s anchor and coordinate
-  mapping. Callbacks stay on the model.
-- **Studio** overlays a grip at the anchor. It adds the pointer displacement
-  to the original anchor and calls `grip.unmap(point)` to recover the units
-  of `pos`. Use numeric `Group` fractions as in the
+Put a `handle` on a positioned element. The pendulum bob is the handle.
+Its appearance comes from the same JSX that draws it in static output.
+A dedicated control can use `interactive-only` to stay out of exports,
+as in [panel dimensions](../gum-jsx-docs/docs/gallery/code/panel_dimensions.jsx).
+
+- **Direct bindings** like `handle={["x", "y"]}` set two parameters.
+  Try [network routing](../gum-jsx-docs/docs/gallery/code/network_drag.jsx).
+- **Updaters** receive `([x, y], start)` and return a partial parameter
+  update. The function and starting values belong to the pose at pointer
+  down. Returning only `{ angle }` keeps the pendulum length constant.
+- **Studio** uses the element's ink for the target. It adds the pointer
+  displacement to the original anchor and calls `grip.unmap(point)` to recover
+  the units of `pos`. Use numeric `Group` fractions as in the
   [space planner](../gum-jsx-docs/docs/gallery/code/space_planner.jsx),
   or fixed Cartesian `Graph` coordinates.
-- **Direct bindings** such as `handles={{ corner: ["width", "height"] }}`
-  update two inputs without an explicit function. Try
-  [panel dimensions](../gum-jsx-docs/docs/gallery/code/panel_dimensions.jsx)
-  or [network routing](../gum-jsx-docs/docs/gallery/code/network_drag.jsx).
-- **The inverse** receives that position and the values at drag start.
-  `model.drag(name, position, start)` merges its update into those starting
-  values, snaps to steps and clamps to bounds. Returning only `{ angle }`
-  keeps the length constant.
+
+To build a host, create a `LayoutPass` with the resource
+`{ interactive: { value: true, version: 1 } }` for preview layouts.
+After layout, `model.grips(fragment)` gives each placement's point, bounds
+and updater. Call `model.drag(grip, position, start)` to merge the update
+with the starting values, snap to steps and clamp to bounds. Use an ordinary
+layout pass for exports. Immutable elements and placements carry tokens
+that reference the updaters without serializing functions.
 
 Sliders and grips preview changes and update numeric `value` literals
 together on release. Escape cancels. Dragging the bob to
@@ -76,7 +83,7 @@ together on release. Escape cancels. Dragging the bob to
 tree to locate each literal. A gesture affecting a computed or ambiguous input
 stays entirely in preview, as does an edit that would break the saved drawing.
 Use **Revert preview** to clear temporary changes. Exports use the saved
-source and omit Studio's grips.
+source and omit dedicated controls marked `interactive-only`.
 
 ## Further directions (speculative)
 
