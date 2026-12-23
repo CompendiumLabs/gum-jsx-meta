@@ -43,3 +43,6 @@
 [submodule "gum-jsx-demo"]
 	path = gum-jsx-demo
 	url = https://github.com/CompendiumLabs/gum-jsx-demo
+[submodule "gum-jsx-net"]
+	path = gum-jsx-net
+	url = https://github.com/CompendiumLabs/gum-jsx-net.git

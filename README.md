@@ -12,9 +12,10 @@ Each package is a separate repository, developed together through Git submodules
 
 | Package | Purpose |
 | --- | --- |
-| [@gum-jsx/core](gum-jsx-core/README.md) | JSX evaluation, layout, shapes, text, plots, networks, and SVG output. |
+| [@gum-jsx/core](gum-jsx-core/README.md) | JSX evaluation, layout, shapes, text, plots, and SVG output. |
 | [@gum-jsx/math](gum-jsx-math/README.md) | TeX parsing, math layout, and standalone formula exports. |
 | [@gum-jsx/maps](gum-jsx-maps/README.md) | Geographic maps, projections, and bundled world and US atlases. |
+| [@gum-jsx/net](gum-jsx-net/README.md) | Network diagrams, clusters, and automatic flow layouts. |
 | [@gum-jsx/png](gum-jsx-png/README.md) | Fragment rasterization to PNG or RGBA through WebAssembly. |
 | [@gum-jsx/mp4](gum-jsx-mp4/README.md) | Video frames, timing helpers, and the H.264/MP4 encoder. |
 | [@gum-jsx/pdf](gum-jsx-pdf/README.md) | Vector PDF export from laid-out fragments. |

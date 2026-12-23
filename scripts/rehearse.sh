@@ -10,7 +10,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PORT=${PORT:-4873}
 [[ "$PORT" =~ ^[0-9]+$ ]] && (( PORT > 0 && PORT < 65536 )) || { echo 'Invalid PORT' >&2; exit 1; }
 REG="http://127.0.0.1:$PORT/"
-ORDER=(gum-jsx-core gum-jsx-math gum-jsx-maps gum-jsx-png gum-jsx-pdf gum-jsx-mp4
+ORDER=(gum-jsx-core gum-jsx-math gum-jsx-maps gum-jsx-net gum-jsx-png gum-jsx-pdf gum-jsx-mp4
     gum-jsx-pptx gum-jsx-mark gum-jsx-react gum-jsx-docs gum-jsx-cli gum-jsx)
 for tool in bun node npm curl tar setsid; do
     command -v "$tool" >/dev/null || { echo "Required command: $tool" >&2; exit 1; }
@@ -200,7 +200,7 @@ say 'install Markdown, React, and docs separately'
 # Read the supported peer ranges instead of pulling an unrelated latest React.
 REACT=$(bun -e 'console.log((await Bun.file(process.argv[1]).json()).peerDependencies.react)' "$PUBLISH/gum-jsx-react/package.json")
 REACT_DOM=$(bun -e 'console.log((await Bun.file(process.argv[1]).json()).peerDependencies["react-dom"])' "$PUBLISH/gum-jsx-react/package.json")
-EXTRA=("@gum-jsx/cli@$VERSION" "@gum-jsx/core@$VERSION" "@gum-jsx/math@$VERSION" "@gum-jsx/maps@$VERSION" "@gum-jsx/png@$VERSION" "@gum-jsx/pdf@$VERSION" "@gum-jsx/mark@$VERSION" "@gum-jsx/react@$VERSION" "@gum-jsx/docs@$VERSION" "react@$REACT" "react-dom@$REACT_DOM")
+EXTRA=("@gum-jsx/cli@$VERSION" "@gum-jsx/core@$VERSION" "@gum-jsx/math@$VERSION" "@gum-jsx/maps@$VERSION" "@gum-jsx/net@$VERSION" "@gum-jsx/png@$VERSION" "@gum-jsx/pdf@$VERSION" "@gum-jsx/mark@$VERSION" "@gum-jsx/react@$VERSION" "@gum-jsx/docs@$VERSION" "react@$REACT" "react-dom@$REACT_DOM")
 runlog bun-extra.log bun add "${EXTRA[@]}" --registry "$REG"
 printf 'Hello $x^2$\n' > notes.md
 runlog gumd.log bun run --silent gumd notes.md
@@ -211,6 +211,7 @@ import { realpathSync } from 'node:fs'
 import { Fonts, Text, PngImage, px, render_element } from '@gum-jsx/core'
 import { mathToSvg } from '@gum-jsx/math'
 import { GeoMap, world_countries, us_states } from '@gum-jsx/maps'
+import { Network, Flow, Cluster, Node, Edge } from '@gum-jsx/net'
 import { render_png, render_pixels } from '@gum-jsx/png'
 import { render_pdf } from '@gum-jsx/pdf'
 import { create_cli, create_evaluator } from '@gum-jsx/cli'
@@ -221,7 +222,7 @@ import { createGumRoot } from '@gum-jsx/react'
 import { rgbaPixel } from './png-fixtures'
 
 const version = process.argv[2];
-for (const pkg of ['core', 'math', 'maps', 'png', 'pdf', 'mark', 'react', 'docs', 'cli']) {
+for (const pkg of ['core', 'math', 'maps', 'net', 'png', 'pdf', 'mark', 'react', 'docs', 'cli']) {
   const path = realpathSync(`node_modules/@gum-jsx/${pkg}`);
   assert.ok(path.startsWith(import.meta.dir + '/'), `${pkg} escaped the fresh consumer`);
   const manifest = await Bun.file(`${path}/package.json`).json();
@@ -301,6 +302,7 @@ cat > browser.ts <<'TS'
 export { Fonts, render_element } from '@gum-jsx/core'
 export { mathToSvgAsync } from '@gum-jsx/math'
 export { GeoMap, world_countries, us_states } from '@gum-jsx/maps'
+export { Network, Flow, Cluster, Node, Edge } from '@gum-jsx/net'
 export { render_pdf } from '@gum-jsx/pdf'
 export { Gum } from '@gum-jsx/react'
 export { render_png } from '@gum-jsx/png'

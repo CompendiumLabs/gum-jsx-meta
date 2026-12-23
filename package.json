@@ -16,6 +16,7 @@
     "gum-jsx-demo",
     "gum-jsx-docs",
     "gum-jsx-maps",
+    "gum-jsx-net",
     "gum-jsx-gpu"
   ],
   "scripts": {
