@@ -2,14 +2,14 @@
 
 ## Queued npm release: 2.1.0
 
-All 12 public npm packages use `2.1.0`, with exact internal dependency
+The 13 packages in this release use `2.1.0`, with exact internal dependency
 pins and `publishConfig.tag` set to `latest`. The workspace and editor stay private.
 No package has been published to the public npm registry as part of this preparation.
 
 After validation, publish each package from its own directory in this order:
 
 1. `@gum-jsx/core`
-2. `@gum-jsx/math`, `@gum-jsx/maps`, `@gum-jsx/png`, `@gum-jsx/pdf`, `@gum-jsx/pptx`
+2. `@gum-jsx/math`, `@gum-jsx/maps`, `@gum-jsx/net`, `@gum-jsx/png`, `@gum-jsx/pdf`, `@gum-jsx/pptx`
 3. `@gum-jsx/mp4`, `@gum-jsx/mark`, `@gum-jsx/react`, `@gum-jsx/docs`
 4. `@gum-jsx/cli`
 5. `gum-jsx`
@@ -78,15 +78,16 @@ Current submodule packages:
 1. `@gum-jsx/core`
 2. `@gum-jsx/math`
 3. `@gum-jsx/maps`
-4. `@gum-jsx/png`
-5. `@gum-jsx/pdf`
-6. `@gum-jsx/mp4`
-7. `@gum-jsx/pptx`
-8. `@gum-jsx/mark`
-9. `@gum-jsx/react`
-10. `@gum-jsx/docs`
-11. `@gum-jsx/cli` (implementation library)
-12. `gum-jsx` (commands and executable distribution)
+4. `@gum-jsx/net`
+5. `@gum-jsx/png`
+6. `@gum-jsx/pdf`
+7. `@gum-jsx/mp4`
+8. `@gum-jsx/pptx`
+9. `@gum-jsx/mark`
+10. `@gum-jsx/react`
+11. `@gum-jsx/docs`
+12. `@gum-jsx/cli` (implementation library)
+13. `gum-jsx` (commands and executable distribution)
 
 Publish the source dependencies, including `@gum-jsx/mp4`, before
 `@gum-jsx/cli`. The `gum-jsx` distribution bundles its implementation and has no
