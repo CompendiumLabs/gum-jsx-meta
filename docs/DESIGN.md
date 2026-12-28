@@ -23,9 +23,9 @@ The final decisions made during implementation are:
 | Units | Raw **length** numbers are fractions; `em()` and `px()` produce value/unit objects. Requests and resolved geometry are pixels. Flex weights, anchors, and aspect ratios are dimensionless numbers. No unit strings, `unit_size`, or implicit magnification. |
 | Reference boxes | Established parent dimensions travel separately from trial allocations. A hugging axis stays indefinite. Group and Fit explicitly select finite axes from offers and can establish references that way. |
 | Ownership | “Keep the layout pass ice cold.” LayoutPass resolves style/sizing and owns queries, caches, resources, and diagnostics. Containers interpret their own policies and direct-child metadata. |
-| Spacing and decoration | Box has one content child; its width includes padding and its inside border. External spacing uses another Box's padding. There is no shared margin prop, automatic wrapper, or built-in Box overlay behavior. |
+| Spacing and decoration | Box and Frame include padding and the inside border in their width. External spacing uses another Box's padding. Positioned layers share the inner content rectangle. |
 | Stacks | Growth and shrinkage are explicit, both defaulting to zero. Basis, preferred sizes, and min/max resolve in the child's local font. Fractional lengths remain distinct from flex weights. Text reflows at allocated widths. |
-| Positioned composition | Group selects a finite canvas from dimensions and offers, or takes its natural size and guides from one direct `primary` child. Other children use `pos` and `anchor` without affecting size. Source order determines paint order. |
+| Positioned composition | Group, Box, Frame, and Page take natural size and guides from one direct `primary` child. By default Box, Frame, and Page use the first child and Group uses a finite canvas with no primary. Other children use `pos` and `anchor` without affecting size. Source order determines paint order. |
 | Scaling and SVG | Fit explicitly scales a completed fragment, including glyphs and strokes. Ordinary layout reflows or resizes. The SVG serializer removes identity/attribute-free groups while preserving meaningful transforms, labels, and clips. |
 | Text | Glyph outlines and accessible labels are implemented. Native selectable SVG text and automatic font fitting remain deferred. |
 
